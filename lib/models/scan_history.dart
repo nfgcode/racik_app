@@ -1,8 +1,3 @@
-/// Tabel `scan_history` pada ERD — satu baris = satu kali "Memindai
-/// Makanan" oleh Pengguna.
-///
-/// `food_id` boleh kosong (tidak NN di ERD): terjadi saat AI mengenali
-/// sebuah label tetapi resepnya belum ada di tabel `foods`.
 class ScanHistory {
   const ScanHistory({
     this.id,
@@ -29,12 +24,8 @@ class ScanHistory {
   final bool sharePhoto; // boolean — pemilik mengizinkan foto ini jadi foto resep
   final DateTime? createdAt; // timestamptz
 
-  /// Nama makanan dari join `foods(name)`. Tidak disimpan ke tabel ini.
   final String? foodName;
 
-  /// Nama untuk daftar riwayat. Bila `food_id` terisi tetapi join
-  /// `foods(name)` kosong, resepnya ada tetapi disaring RLS karena belum
-  /// diverifikasi admin (resep hasil pindai AI).
   String get displayName =>
       foodName ??
       (foodId != null ? 'Menunggu verifikasi admin' : 'Makanan belum terdata');

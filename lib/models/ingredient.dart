@@ -1,5 +1,3 @@
-/// Tabel `ingredients` pada ERD — master data bahan (dikelola Admin lewat
-/// use case "Mengelola Data Bahan").
 class Ingredient {
   const Ingredient({this.id, required this.name, this.unit});
 

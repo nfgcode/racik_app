@@ -1,7 +1,3 @@
-/// Tabel `favorites` pada ERD — resep yang disimpan seorang pengguna.
-///
-/// Catatan: tabel ini ada di ERD tetapi belum punya use case di diagram.
-/// Di aplikasi, fitur ini muncul sebagai tombol hati di Detail Resep.
 class Favorite {
   const Favorite({
     this.id,

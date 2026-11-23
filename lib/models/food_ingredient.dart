@@ -1,7 +1,5 @@
 import 'ingredient.dart';
 
-/// Tabel `food_ingredients` pada ERD — tabel penghubung many-to-many
-/// antara `foods` dan `ingredients`, ditambah takaran per resep.
 class FoodIngredient {
   const FoodIngredient({
     this.id,
@@ -18,10 +16,8 @@ class FoodIngredient {
   final double? quantity; // numeric(8,2)
   final String? note; // varchar(100), mis. 'iris tipis'
 
-  /// Data bahan hasil join (`ingredients(*)`). Tidak disimpan ke tabel ini.
   final Ingredient? ingredient;
 
-  /// Contoh: "2 butir" atau "150 gram".
   String get amountLabel {
     if (quantity == null) return '';
     final q = quantity! % 1 == 0

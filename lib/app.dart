@@ -34,9 +34,6 @@ class RacikApp extends StatelessWidget {
 
     final client = Supabase.instance.client;
 
-    // MultiProvider menaruh objek di atas seluruh pohon widget, sehingga
-    // layar mana pun bisa mengambilnya dengan context.read<T>() tanpa
-    // mengoper lewat konstruktor dari layar ke layar.
     return MultiProvider(
       providers: [
         Provider(create: (_) => FoodService(client)),
@@ -61,10 +58,6 @@ class RacikApp extends StatelessWidget {
   }
 }
 
-/// Memilih kerangka layar sesuai aktor pada diagram use case.
-///
-/// Karena memakai context.watch, AuthGate otomatis membangun ulang dirinya
-/// setiap kali pengguna login, logout, atau perannya berubah.
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
 
@@ -77,7 +70,6 @@ class _AuthGateState extends State<AuthGate> {
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
 
-    // Tampilkan pesan satu kali (mis. "akun dinonaktifkan") setelah frame ini.
     final notice = auth.takeNotice();
     if (notice != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -97,9 +89,6 @@ class _AuthGateState extends State<AuthGate> {
   }
 }
 
-/// Sesi login ada, tetapi profil gagal dimuat (mis. HP offline saat
-/// aplikasi dibuka). Pengguna bisa mencoba lagi atau keluar, alih-alih
-/// diam-diam dianggap tamu.
 class _ProfileErrorScreen extends StatelessWidget {
   const _ProfileErrorScreen();
 

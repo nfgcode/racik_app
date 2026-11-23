@@ -1,9 +1,3 @@
-// Tes untuk penyimpanan hasil pindai AI:
-//  - FoodService.createFromAi menyimpan lewat RPC `create_food_from_ai`
-//    (bukan insert langsung ke tabel foods yang khusus admin);
-//  - ScanPipeline menautkan riwayat pindai ke resep hasil AI.
-// Supabase diganti MockClient, jadi tidak butuh internet.
-
 import 'dart:convert';
 import 'dart:typed_data';
 

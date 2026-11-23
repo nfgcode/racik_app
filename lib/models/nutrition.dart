@@ -1,7 +1,3 @@
-/// Tabel `nutritions` pada ERD. Relasinya 1 : 1 dengan `foods`
-/// (kolom `food_id` unik), jadi satu resep punya tepat satu data nutrisi.
-///
-/// Semua angka adalah nilai per satu porsi (`foods.serving_size`).
 class Nutrition {
   const Nutrition({
     this.id,
@@ -49,9 +45,7 @@ class Nutrition {
         'sodium_mg': sodiumMg,
         'fiber_g': fiberG,
       };
-
-  /// Postgres `numeric` bisa datang sebagai int, double, atau String
-  /// tergantung nilainya. Fungsi ini menyeragamkannya menjadi double.
+      
   static double? _toDouble(Object? value) {
     if (value == null) return null;
     if (value is num) return value.toDouble();

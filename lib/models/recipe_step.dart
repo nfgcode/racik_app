@@ -1,8 +1,3 @@
-/// Tabel `steps` pada ERD — langkah memasak satu resep.
-///
-/// Nama kelasnya `RecipeStep`, bukan `Step`, karena Flutter sudah punya
-/// widget bernama `Step` (dipakai oleh `Stepper`). Nama yang sama akan
-/// bentrok saat kita meng-import material.dart.
 class RecipeStep {
   const RecipeStep({
     this.id,

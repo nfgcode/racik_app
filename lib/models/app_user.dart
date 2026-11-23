@@ -1,8 +1,3 @@
-/// Tabel `users` pada ERD.
-///
-/// Tabel ini TIDAK menyimpan email dan password. Keduanya disimpan oleh
-/// Supabase Auth (tabel `auth.users`). Kolom `id` di sini sama dengan id
-/// akun di Supabase Auth, sehingga satu akun = satu baris `users`.
 class AppUser {
   const AppUser({
     required this.id,
@@ -27,7 +22,6 @@ class AppUser {
 
   bool get isAdmin => role == roleAdmin;
 
-  /// Nama yang ditampilkan di UI: nama lengkap bila ada, kalau tidak username.
   String get displayName =>
       (fullName == null || fullName!.trim().isEmpty) ? username : fullName!;
 
@@ -45,8 +39,6 @@ class AppUser {
     );
   }
 
-  /// Hanya kolom yang boleh diubah pengguna sendiri (use case "Mengubah
-  /// Profil Akun"). `role` dan `is_active` diubah lewat [toAdminMap].
   Map<String, dynamic> toProfileMap() => {
         'username': username,
         'full_name': fullName,

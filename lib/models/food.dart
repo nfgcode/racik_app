@@ -2,12 +2,6 @@ import 'food_ingredient.dart';
 import 'nutrition.dart';
 import 'recipe_step.dart';
 
-/// Tabel `foods` pada ERD — satu baris = satu makanan/resep.
-///
-/// Relasi yang ikut dimuat (bila di-select):
-///   foods 1 ── 1 nutritions
-///   foods 1 ── * steps
-///   foods 1 ── * food_ingredients * ── 1 ingredients
 class Food {
   const Food({
     this.id,
@@ -84,8 +78,6 @@ class Food {
     );
   }
 
-  /// Kolom milik tabel `foods` saja. Nutrisi, langkah, dan bahan disimpan
-  /// ke tabelnya masing-masing oleh FoodService.
   Map<String, dynamic> toMap() => {
         'name': name,
         'description': description,
@@ -100,9 +92,6 @@ class Food {
   static DateTime? _parseDate(Object? value) =>
       value == null ? null : DateTime.parse(value as String);
 
-  /// Supabase mengembalikan relasi 1 : 1 sebagai objek, tetapi versi lama
-  /// PostgREST mengembalikannya sebagai list berisi satu objek. Keduanya
-  /// ditangani di sini.
   static Nutrition? _parseNutrition(Object? value) {
     if (value is Map<String, dynamic>) return Nutrition.fromMap(value);
     if (value is List && value.isNotEmpty) {
